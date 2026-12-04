@@ -12,8 +12,9 @@ export const studentRoutes = [
     title: "Academics & Campus",
     items: [
       { title: "Courses", url: `${prefix}/courses` },
-      { title: "Clubs & Events", url: `${prefix}/clubs` },
-      { title: "Campus Utilities", url: `${prefix}/utilities` },
+      { title: "Clubs & Events", url: `${prefix}/clubs-events` },
+      { title: "Marketplace", url: `${prefix}/marketplace` },
+      { title: "Report an Issue", url: `${prefix}/issues` },
     ],
   },
   {

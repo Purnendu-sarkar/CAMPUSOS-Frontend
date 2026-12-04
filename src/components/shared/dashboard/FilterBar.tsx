@@ -1,0 +1,9 @@
+"use client";
+import { Search, SlidersHorizontal, X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+
+export type FilterOption = { label: string; value: string };
+export function FilterBar({ search, onSearch, filters = [], values, onFilter, onReset, view, onView }: { search: string; onSearch: (value: string) => void; filters?: { key: string; label: string; options: FilterOption[] }[]; values?: Record<string, string>; onFilter?: (key: string, value: string) => void; onReset?: () => void; view?: "grid" | "list"; onView?: (view: "grid" | "list") => void }) {
+  return <div className="mb-4 flex flex-wrap items-center gap-2"><div className="relative min-w-[220px] flex-1"><Search className="absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground" /><Input value={search} onChange={(e) => onSearch(e.target.value)} placeholder="Search records..." className="pl-9" /></div>{filters.map((filter) => <select key={filter.key} value={values?.[filter.key] ?? "all"} onChange={(e) => onFilter?.(filter.key, e.target.value)} className="h-9 rounded-md border bg-background px-3 text-sm"><option value="all">{filter.label}</option>{filter.options.map((option) => <option key={option.value} value={option.value}>{option.label}</option>)}</select>)}{onView && <div className="hidden rounded-md border p-0.5 sm:flex"><Button size="sm" variant={view === "grid" ? "secondary" : "ghost"} onClick={() => onView("grid")}>Grid</Button><Button size="sm" variant={view === "list" ? "secondary" : "ghost"} onClick={() => onView("list")}>List</Button></div>}{onReset && <Button size="sm" variant="ghost" onClick={onReset}><X className="mr-1 size-3" />Reset</Button>}<SlidersHorizontal className="hidden size-4 text-muted-foreground sm:block" /></div>;
+}

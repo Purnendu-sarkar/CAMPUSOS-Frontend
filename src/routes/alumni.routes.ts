@@ -13,7 +13,7 @@ export const alumniRoutes = [
     items: [
       { title: "Mentorship Requests", url: `${prefix}/mentorship` },
       { title: "Post Jobs & Internships", url: `${prefix}/jobs` },
-      { title: "Alumni Directory", url: `${prefix}/directory` },
+      { title: "Alumni & Campus Network", url: `${prefix}/network` },
     ],
   },
 ];

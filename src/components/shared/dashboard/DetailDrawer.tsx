@@ -1,0 +1,4 @@
+"use client";
+import { X } from "lucide-react";
+import { Button } from "@/components/ui/button";
+export function DetailDrawer({ open, title, children, onClose, footer }: { open: boolean; title: string; children: React.ReactNode; onClose: () => void; footer?: React.ReactNode }) { if (!open) return null; return <div className="fixed inset-0 z-50 flex justify-end bg-black/20 backdrop-blur-[1px]" onClick={onClose}><aside className="h-full w-full max-w-lg overflow-y-auto border-l bg-background p-6 shadow-2xl" onClick={(e) => e.stopPropagation()}><div className="mb-6 flex items-start justify-between"><h2 className="text-lg font-semibold">{title}</h2><Button size="icon" variant="ghost" onClick={onClose}><X className="size-4" /></Button></div><div className="space-y-5">{children}</div>{footer && <div className="mt-8 flex gap-2 border-t pt-5">{footer}</div>}</aside></div>; }
