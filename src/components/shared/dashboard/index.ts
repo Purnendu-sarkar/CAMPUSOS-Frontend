@@ -5,3 +5,4 @@ export * from "./FilterBar";
 export * from "./DataTable";
 export * from "./DetailDrawer";
 export * from "./ConfirmActionModal";
+export * from "./DashboardVisuals";
