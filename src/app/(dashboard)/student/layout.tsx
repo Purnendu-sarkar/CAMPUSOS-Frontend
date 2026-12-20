@@ -5,7 +5,7 @@ import DashboardShell from "@/components/dashboard/dashboard-shell";
 export default function StudentLayout({ children }: { children: ReactNode }) {
   return (
     <RoleGuard roles={["STUDENT"]}>
-      <DashboardShell role="STUDENT">{children}</DashboardShell>
+      <DashboardShell workspaceRole="STUDENT">{children}</DashboardShell>
     </RoleGuard>
   );
 }

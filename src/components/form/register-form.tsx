@@ -24,7 +24,12 @@ import { useState } from "react";
 import { useForm } from "react-hook-form";
 import type { z } from "zod";
 import { Button } from "@/components/ui/button";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
@@ -231,7 +236,10 @@ function StudentRegistrationForm({
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <FieldGroup className="gap-3.5">
         <Field data-invalid={!!errors.name}>
-          <FieldLabel htmlFor="s-name" className="text-xs font-semibold text-slate-700">
+          <FieldLabel
+            htmlFor="s-name"
+            className="text-xs font-semibold text-slate-700"
+          >
             Full Name
           </FieldLabel>
           <div className="relative">
@@ -248,7 +256,10 @@ function StudentRegistrationForm({
         </Field>
 
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor="s-email" className="text-xs font-semibold text-slate-700">
+          <FieldLabel
+            htmlFor="s-email"
+            className="text-xs font-semibold text-slate-700"
+          >
             University Email
           </FieldLabel>
           <div className="relative">
@@ -267,7 +278,10 @@ function StudentRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field data-invalid={!!errors.password}>
-            <FieldLabel htmlFor="s-password" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-password"
+              className="text-xs font-semibold text-slate-700"
+            >
               Password
             </FieldLabel>
             <div className="relative">
@@ -286,14 +300,21 @@ function StudentRegistrationForm({
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 onClick={() => setShowPassword((prev) => !prev)}
               >
-                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {errors.password && <FieldError errors={[errors.password]} />}
           </Field>
 
           <Field data-invalid={!!errors.confirmPassword}>
-            <FieldLabel htmlFor="s-confirm" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-confirm"
+              className="text-xs font-semibold text-slate-700"
+            >
               Confirm Password
             </FieldLabel>
             <div className="relative">
@@ -312,7 +333,11 @@ function StudentRegistrationForm({
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 onClick={() => setShowConfirm((prev) => !prev)}
               >
-                {showConfirm ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showConfirm ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {errors.confirmPassword && (
@@ -328,7 +353,10 @@ function StudentRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor="s-university" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-university"
+              className="text-xs font-semibold text-slate-700"
+            >
               University
             </FieldLabel>
             <div className="relative">
@@ -351,7 +379,10 @@ function StudentRegistrationForm({
           </Field>
 
           <Field data-invalid={!!errors.department}>
-            <FieldLabel htmlFor="s-department" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-department"
+              className="text-xs font-semibold text-slate-700"
+            >
               Department
             </FieldLabel>
             <div className="relative">
@@ -377,7 +408,10 @@ function StudentRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field data-invalid={!!errors.studentId}>
-            <FieldLabel htmlFor="s-studentId" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-studentId"
+              className="text-xs font-semibold text-slate-700"
+            >
               Student ID
             </FieldLabel>
             <div className="relative">
@@ -394,7 +428,10 @@ function StudentRegistrationForm({
           </Field>
 
           <Field data-invalid={!!errors.batch}>
-            <FieldLabel htmlFor="s-batch" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="s-batch"
+              className="text-xs font-semibold text-slate-700"
+            >
               Batch
             </FieldLabel>
             <div className="relative">
@@ -505,7 +542,10 @@ function AlumniRegistrationForm({
     <form onSubmit={handleSubmit(onSubmit)} noValidate>
       <FieldGroup className="gap-3.5">
         <Field data-invalid={!!errors.name}>
-          <FieldLabel htmlFor="a-name" className="text-xs font-semibold text-slate-700">
+          <FieldLabel
+            htmlFor="a-name"
+            className="text-xs font-semibold text-slate-700"
+          >
             Full Name
           </FieldLabel>
           <div className="relative">
@@ -522,7 +562,10 @@ function AlumniRegistrationForm({
         </Field>
 
         <Field data-invalid={!!errors.email}>
-          <FieldLabel htmlFor="a-email" className="text-xs font-semibold text-slate-700">
+          <FieldLabel
+            htmlFor="a-email"
+            className="text-xs font-semibold text-slate-700"
+          >
             Email Address
           </FieldLabel>
           <div className="relative">
@@ -541,7 +584,10 @@ function AlumniRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field data-invalid={!!errors.password}>
-            <FieldLabel htmlFor="a-password" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="a-password"
+              className="text-xs font-semibold text-slate-700"
+            >
               Password
             </FieldLabel>
             <div className="relative">
@@ -560,14 +606,21 @@ function AlumniRegistrationForm({
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 onClick={() => setShowPassword((prev) => !prev)}
               >
-                {showPassword ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showPassword ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {errors.password && <FieldError errors={[errors.password]} />}
           </Field>
 
           <Field data-invalid={!!errors.confirmPassword}>
-            <FieldLabel htmlFor="a-confirm" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="a-confirm"
+              className="text-xs font-semibold text-slate-700"
+            >
               Confirm Password
             </FieldLabel>
             <div className="relative">
@@ -586,7 +639,11 @@ function AlumniRegistrationForm({
                 className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
                 onClick={() => setShowConfirm((prev) => !prev)}
               >
-                {showConfirm ? <EyeOff className="size-4" /> : <Eye className="size-4" />}
+                {showConfirm ? (
+                  <EyeOff className="size-4" />
+                ) : (
+                  <Eye className="size-4" />
+                )}
               </button>
             </div>
             {errors.confirmPassword && (
@@ -602,7 +659,10 @@ function AlumniRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field data-invalid={!!errors.department}>
-            <FieldLabel htmlFor="a-department" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="a-department"
+              className="text-xs font-semibold text-slate-700"
+            >
               Department
             </FieldLabel>
             <div className="relative">
@@ -626,7 +686,10 @@ function AlumniRegistrationForm({
           </Field>
 
           <Field data-invalid={!!errors.graduationYear}>
-            <FieldLabel htmlFor="a-grad" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="a-grad"
+              className="text-xs font-semibold text-slate-700"
+            >
               Graduation Year
             </FieldLabel>
             <div className="relative">
@@ -647,8 +710,12 @@ function AlumniRegistrationForm({
 
         <div className="grid gap-3 sm:grid-cols-2">
           <Field>
-            <FieldLabel htmlFor="a-company" className="text-xs font-semibold text-slate-700">
-              Current Company <span className="font-normal text-slate-400">(optional)</span>
+            <FieldLabel
+              htmlFor="a-company"
+              className="text-xs font-semibold text-slate-700"
+            >
+              Current Company{" "}
+              <span className="font-normal text-slate-400">(optional)</span>
             </FieldLabel>
             <Input
               id="a-company"
@@ -659,8 +726,12 @@ function AlumniRegistrationForm({
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="a-designation" className="text-xs font-semibold text-slate-700">
-              Designation <span className="font-normal text-slate-400">(optional)</span>
+            <FieldLabel
+              htmlFor="a-designation"
+              className="text-xs font-semibold text-slate-700"
+            >
+              Designation{" "}
+              <span className="font-normal text-slate-400">(optional)</span>
             </FieldLabel>
             <Input
               id="a-designation"
@@ -717,7 +788,7 @@ function TeacherNoticeView({
             </p>
             <p className="text-xs leading-relaxed text-slate-600">
               For campus security, <strong>Teacher</strong>,{" "}
-              <strong>Club Admin</strong>, and <strong>Moderator</strong>{" "}
+              <strong>Administrator</strong>, and <strong>Moderator</strong>{" "}
               accounts are created directly by your{" "}
               <strong>University Admin</strong>. Once your account is created,
               your login credentials are sent to your university email.

@@ -1,3 +1,3 @@
 import CampusOSWorkspace from "@/components/modules/campusos/campusos-workspace";
 
-export default function Page() { return <CampusOSWorkspace role="ADMIN" section="jobs-events" />; }
+export default function Page() { return <CampusOSWorkspace workspaceRole="ADMIN" section="jobs-events" />; }

@@ -4,6 +4,7 @@ import { Suspense, useState } from "react";
 import { Input } from "@/components/ui/input";
 import useDebounce from "@/hooks/debounce.hook";
 import type { AdminUsersParams, UserRole, UserStatus } from "@/types";
+import AdminInvitesPanel from "./admin-invites-panel";
 import AdminUsersLoading from "./admin-users-loading";
 import AdminUsersTable from "./admin-users-table";
 import CreateStaffDialog from "./create-staff-dialog";
@@ -21,7 +22,7 @@ export default function AdminUsersView() {
     limit: 10,
     ...(role === "ALL" ? {} : { role }),
     ...(status === "ALL" ? {} : { status }),
-    ...(debouncedSearch ? { searchTerm: debouncedSearch } : {}),
+    ...(debouncedSearch ? { search: debouncedSearch } : {}),
   };
 
   return (
@@ -79,6 +80,7 @@ export default function AdminUsersView() {
       <Suspense fallback={<AdminUsersLoading />}>
         <AdminUsersTable {...queryParams} handlePageChange={setPage} />
       </Suspense>
+      <AdminInvitesPanel />
     </div>
   );
 }

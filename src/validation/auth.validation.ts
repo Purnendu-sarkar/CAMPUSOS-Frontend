@@ -3,7 +3,10 @@ import { z } from "zod";
 const strongPasswordSchema = z
   .string()
   .min(10, "Password must be at least 10 characters long.")
-  .refine((value) => new TextEncoder().encode(value).length <= 72, "Password must be at most 72 bytes long.");
+  .refine(
+    (value) => new TextEncoder().encode(value).length <= 72,
+    "Password must be at most 72 bytes long.",
+  );
 
 export const loginSchema = z.object({
   email: z.email("Please enter a valid email address."),
@@ -44,7 +47,10 @@ export const alumniRegisterSchema = z
       .number({ error: "Please enter a valid graduation year." })
       .int("Graduation year must be a whole number.")
       .min(1950, "Enter a valid graduation year.")
-      .max(new Date().getFullYear() + 1, "Graduation year is too far in the future."),
+      .max(
+        new Date().getFullYear() + 1,
+        "Graduation year is too far in the future.",
+      ),
     studentId: z.string().trim().optional(),
     currentCompany: z.string().trim().optional(),
     designation: z.string().trim().optional(),
@@ -92,7 +98,7 @@ export const changePasswordSchema = z
     path: ["confirmPassword"],
   });
 
-export const adminCreateUserSchema = z
+export const adminInviteSchema = z
   .object({
     name: z
       .string()

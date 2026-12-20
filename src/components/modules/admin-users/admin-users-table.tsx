@@ -12,7 +12,7 @@ import {
   TableRow,
 } from "@/components/ui/table";
 import TablePagination from "@/components/ui/table-pagination";
-import { useSuspenseGetAdminUsers } from "@/hooks";
+import { useAdminStatusChange, useSuspenseGetAdminUsers } from "@/hooks";
 import type { AdminUsersParams, UserStatus } from "@/types";
 import { formatRoleLabel } from "@/utils";
 
@@ -40,6 +40,14 @@ export default function AdminUsersTable({
 
   const users = data?.data ?? [];
   const totalPages = data?.meta?.totalPages ?? 0;
+  const statusChange = useAdminStatusChange();
+
+  const actionFor = (status: UserStatus) =>
+    status === "PENDING_APPROVAL"
+      ? (["approve", "reject"] as const)
+      : status === "ACTIVE"
+        ? (["suspend"] as const)
+        : (["activate"] as const);
 
   return (
     <>
@@ -52,13 +60,14 @@ export default function AdminUsersTable({
               <TableHead>Role</TableHead>
               <TableHead>Status</TableHead>
               <TableHead>Verified</TableHead>
+              <TableHead>Actions</TableHead>
               <TableHead className="text-right">Joined</TableHead>
             </TableRow>
           </TableHeader>
           <TableBody>
             {users.length === 0 ? (
               <TableRow className="hover:bg-transparent">
-                <TableCell colSpan={6}>
+                <TableCell colSpan={7}>
                   <div className="flex flex-col items-center justify-center gap-2 px-6 py-12 text-center">
                     <span className="rounded-full bg-muted p-3">
                       <SearchX className="size-5 text-muted-foreground" />
@@ -78,7 +87,9 @@ export default function AdminUsersTable({
                     {user.email}
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline">{user.roles?.map(formatRoleLabel).join(", ")}</Badge>
+                    <Badge variant="outline">
+                      {user.roles?.map(formatRoleLabel).join(", ")}
+                    </Badge>
                   </TableCell>
                   <TableCell>
                     <Badge variant={statusVariant[user.status]}>
@@ -87,6 +98,23 @@ export default function AdminUsersTable({
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
                     {user.emailVerified ? "Yes" : "No"}
+                  </TableCell>
+                  <TableCell>
+                    <div className="flex flex-wrap gap-1">
+                      {actionFor(user.status).map((action) => (
+                        <button
+                          className="rounded border px-2 py-1 text-xs hover:bg-muted"
+                          disabled={statusChange.isPending}
+                          key={action}
+                          type="button"
+                          onClick={() =>
+                            statusChange.mutate({ userId: user.id, action })
+                          }
+                        >
+                          {action}
+                        </button>
+                      ))}
+                    </div>
                   </TableCell>
                   <TableCell className="text-right text-sm text-muted-foreground">
                     {new Date(user.createdAt).toLocaleDateString()}

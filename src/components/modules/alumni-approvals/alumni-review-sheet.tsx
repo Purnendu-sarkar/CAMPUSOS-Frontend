@@ -16,7 +16,7 @@ import {
 import { Spinner } from "@/components/ui/spinner";
 import { Textarea } from "@/components/ui/textarea";
 import { toast } from "@/components/ui/toast";
-import { useGetAdminUsers, useReviewAlumni } from "@/hooks";
+import { useAdminStatusChange, useGetAdminUsers } from "@/hooks";
 import type { AdminUsersParams } from "@/types";
 import { getApiErrorMessage } from "@/utils";
 
@@ -34,7 +34,7 @@ export default function AlumniReviewSheet({
   const [rejectionReason, setRejectionReason] = useState("");
 
   const { data } = useGetAdminUsers(params);
-  const { mutate: reviewAlumni, isPending } = useReviewAlumni();
+  const { mutate: changeStatus, isPending } = useAdminStatusChange();
 
   const selectedAlumni = data?.data?.find((user) => user.id === selectedId);
 
@@ -45,10 +45,10 @@ export default function AlumniReviewSheet({
   };
 
   const handleReviewAction = (status: "ACTIVE" | "REJECTED") => {
-    reviewAlumni(
+    changeStatus(
       {
         userId: selectedId,
-        status,
+        action: status === "ACTIVE" ? "approve" : "reject",
         reason: status === "REJECTED" ? rejectionReason.trim() : undefined,
       },
       {

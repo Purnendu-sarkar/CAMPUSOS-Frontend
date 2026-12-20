@@ -29,7 +29,7 @@ export default function AlumniApprovalsView() {
     page,
     limit: 10,
     ...(tab === "ALL" ? {} : { status: tab }),
-    ...(debouncedSearch ? { searchTerm: debouncedSearch } : {}),
+    ...(debouncedSearch ? { search: debouncedSearch } : {}),
   };
 
   return (

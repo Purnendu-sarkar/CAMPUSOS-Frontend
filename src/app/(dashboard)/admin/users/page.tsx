@@ -8,8 +8,8 @@ export default function AdminUsersPage() {
           Users & Staff Management
         </h1>
         <p className="text-sm text-muted-foreground">
-          Browse CampusOS accounts across all 6 roles and invite Teachers, Club
-          Admins, or Moderators.
+          Browse CampusOS accounts across all global roles and invite Teachers,
+          Moderators, or Administrators.
         </p>
       </div>
       <AdminUsersView />
