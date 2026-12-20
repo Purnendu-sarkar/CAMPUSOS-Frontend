@@ -1,3 +1,3 @@
 import CampusOSWorkspace from "@/components/modules/campusos/campusos-workspace";
 
-export default function Page() { return <CampusOSWorkspace role="MODERATOR" section="alumni-verification" />; }
+export default function Page() { return <CampusOSWorkspace workspaceRole="MODERATOR" section="alumni-verification" />; }

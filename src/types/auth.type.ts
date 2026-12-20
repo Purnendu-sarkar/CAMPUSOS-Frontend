@@ -53,18 +53,10 @@ export interface ChangePasswordPayload {
   newPassword: string;
 }
 
-export interface AdminCreateUserPayload {
-  name: string;
+export interface AdminInvitePayload {
   email: string;
   role: "TEACHER" | "MODERATOR" | "ADMIN";
-  teacherProfile?: {
-    employeeId?: string;
-    department: string;
-    designation: string;
-    specialization?: string[];
-    officeRoom?: string;
-    bio?: string;
-  };
+  profile?: Record<string, unknown>;
 }
 
 export interface AdminUsersParams {
@@ -72,15 +64,51 @@ export interface AdminUsersParams {
   limit?: number;
   role?: UserRole;
   status?: UserStatus;
-  searchTerm?: string;
+  search?: string;
   sortBy?: "createdAt" | "name" | "email";
   sortOrder?: "asc" | "desc";
 }
 
-export interface ReviewAlumniPayload {
+export interface AdminStatusPayload {
   userId: string;
-  status: "ACTIVE" | "REJECTED";
+  action: "approve" | "reject" | "suspend" | "activate" | "deactivate";
   reason?: string;
+}
+export interface AdminRolePayload {
+  userId: string;
+  role: UserRole;
+  profile?: Record<string, unknown>;
+}
+export interface AdminConvertPayload {
+  userId: string;
+  graduationYear: number;
+  currentCompany?: string;
+  designation?: string;
+}
+export interface AdminInvite {
+  id: string;
+  email: string;
+  role: UserRole;
+  expiresAt: string;
+  createdAt: string;
+}
+
+export interface ClubSummary {
+  id: string;
+  name: string;
+  slug: string;
+  description?: string | null;
+  status: string;
+  advisorId?: string | null;
+}
+export interface ClubMember {
+  clubId: string;
+  userId: string;
+  role: string;
+  user?: { id: string; name: string; email: string };
+}
+export interface ClubDetail extends ClubSummary {
+  members?: ClubMember[];
 }
 
 export interface AuthUserSummary {

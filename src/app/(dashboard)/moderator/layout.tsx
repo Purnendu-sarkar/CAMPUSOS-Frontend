@@ -5,7 +5,7 @@ import DashboardShell from "@/components/dashboard/dashboard-shell";
 export default function ModeratorLayout({ children }: { children: ReactNode }) {
   return (
     <RoleGuard roles={["MODERATOR"]}>
-      <DashboardShell role="MODERATOR">{children}</DashboardShell>
+      <DashboardShell workspaceRole="MODERATOR">{children}</DashboardShell>
     </RoleGuard>
   );
 }

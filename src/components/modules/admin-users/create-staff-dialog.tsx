@@ -15,19 +15,24 @@ import {
   DialogTitle,
   DialogTrigger,
 } from "@/components/ui/dialog";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
-import { useAdminCreateUser } from "@/hooks";
+import { useCreateAdminInvite } from "@/hooks";
 import { getApiErrorMessage } from "@/utils";
-import { adminCreateUserSchema } from "@/validation";
+import { adminInviteSchema } from "@/validation";
 
-type CreateStaffValues = z.infer<typeof adminCreateUserSchema>;
+type CreateStaffValues = z.infer<typeof adminInviteSchema>;
 
 export default function CreateStaffDialog() {
   const [open, setOpen] = useState(false);
-  const { mutate: createUser, isPending } = useAdminCreateUser();
+  const { mutate: createInvite, isPending } = useCreateAdminInvite();
 
   const {
     register,
@@ -36,7 +41,7 @@ export default function CreateStaffDialog() {
     handleSubmit,
     formState: { errors },
   } = useForm<CreateStaffValues>({
-    resolver: zodResolver(adminCreateUserSchema),
+    resolver: zodResolver(adminInviteSchema),
     defaultValues: {
       name: "",
       email: "",
@@ -51,15 +56,14 @@ export default function CreateStaffDialog() {
   const selectedRole = watch("role");
 
   const onSubmit = (values: CreateStaffValues) => {
-    createUser(
+    createInvite(
       {
-        name: values.name,
         email: values.email,
         role: values.role,
         ...(values.role === "TEACHER"
           ? {
-              teacherProfile: {
-                employeeId: values.employeeId || undefined,
+              profile: {
+                employeeId: values.employeeId || "",
                 department: values.department || "",
                 designation: values.designation || "",
                 officeRoom: values.officeRoom || undefined,
@@ -71,9 +75,7 @@ export default function CreateStaffDialog() {
         onSuccess: (res) => {
           toast.add({
             title: "Account Created",
-            description:
-              res.message ||
-              "Staff account created and temporary password emailed.",
+            description: res.message || "Invitation sent to the user.",
             type: "success",
           });
           reset();
@@ -106,12 +108,16 @@ export default function CreateStaffDialog() {
         <DialogHeader>
           <DialogTitle>Create Staff / Role Account</DialogTitle>
           <DialogDescription>
-            A secure temporary password will be emailed to the user, and they
-            will be prompted to change it on first login.
+            The user will receive a secure invitation link and choose a password
+            during setup.
           </DialogDescription>
         </DialogHeader>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="space-y-4">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          className="space-y-4"
+        >
           <FieldGroup className="gap-4">
             <div className="grid gap-4 sm:grid-cols-2">
               <Field data-invalid={!!errors.name}>

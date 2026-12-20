@@ -1,11 +1,7 @@
+import { redirect } from "next/navigation";
 import type { ReactNode } from "react";
-import RoleGuard from "@/components/auth/role-guard";
-import DashboardShell from "@/components/dashboard/dashboard-shell";
 
 export default function ClubAdminLayout({ children }: { children: ReactNode }) {
-  return (
-    <RoleGuard roles={["ADMIN"]}>
-      <DashboardShell role="ADMIN">{children}</DashboardShell>
-    </RoleGuard>
-  );
+  void children;
+  redirect("/clubs/my");
 }

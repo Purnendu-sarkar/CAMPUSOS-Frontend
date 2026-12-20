@@ -1,19 +1,19 @@
-const prefix = "/club-admin";
+const prefix = "/clubs/my";
 
 export const clubAdminRoutes = [
   {
     title: "Workspace",
     items: [
       { title: "Overview", url: prefix },
-      { title: "Club Profile", url: `${prefix}/club` },
+      { title: "Club Management", url: prefix },
     ],
   },
   {
     title: "Operations",
     items: [
-      { title: "Members", url: `${prefix}/members` },
-      { title: "Events & RSVPs", url: `${prefix}/events` },
-      { title: "Announcements", url: `${prefix}/announcements` },
+      { title: "Members", url: prefix },
+      { title: "Events & RSVPs", url: prefix },
+      { title: "Announcements", url: prefix },
     ],
   },
 ];
