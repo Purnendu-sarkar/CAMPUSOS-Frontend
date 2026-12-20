@@ -9,7 +9,7 @@ import { demoAlumni, demoAnnouncements, demoCourses, demoEvents, demoIssues, dem
 import type { UserRole } from "@/types";
 
 type Row = Record<string, unknown>;
-const roleLabel: Record<UserRole, string> = { STUDENT: "Student", TEACHER: "Faculty", ALUMNI: "Alumni", CLUB_ADMIN: "Club admin", MODERATOR: "Moderator", UNIVERSITY_ADMIN: "University admin" };
+const roleLabel: Record<UserRole, string> = { STUDENT: "Student", TEACHER: "Faculty", ALUMNI: "Alumni", MODERATOR: "Moderator", ADMIN: "Admin" };
 
 export default function CampusOSWorkspace({ role, section = "overview" }: { role: UserRole; section?: string }) {
   const [query, setQuery] = useState(""); const [selected, setSelected] = useState<Row | null>(null); const [toast, setToast] = useState("");

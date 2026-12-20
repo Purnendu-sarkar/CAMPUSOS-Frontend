@@ -52,9 +52,8 @@ export default function AdminUsersView() {
             <option value="STUDENT">Student</option>
             <option value="TEACHER">Teacher</option>
             <option value="ALUMNI">Alumni</option>
-            <option value="CLUB_ADMIN">Club Admin</option>
             <option value="MODERATOR">Moderator</option>
-            <option value="UNIVERSITY_ADMIN">University Admin</option>
+            <option value="ADMIN">Admin</option>
           </select>
 
           <select
@@ -70,7 +69,7 @@ export default function AdminUsersView() {
             <option value="ACTIVE">Active</option>
             <option value="PENDING_APPROVAL">Pending Approval</option>
             <option value="SUSPENDED">Suspended</option>
-            <option value="BLOCKED">Blocked</option>
+            <option value="DEACTIVATED">Deactivated</option>
           </select>
         </div>
 

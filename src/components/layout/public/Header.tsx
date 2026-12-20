@@ -7,7 +7,7 @@ import { useState } from "react";
 import Logo from "@/assets/svg/Logo";
 import { toast } from "@/components/ui/toast";
 import { useGetMe, useLogout } from "@/hooks";
-import { getDashboardPathByRole } from "@/utils";
+import { getPrimaryDashboardPath } from "@/utils";
 
 const navLinks = [
   { name: "Features", href: "/#features" },
@@ -27,7 +27,7 @@ export default function Header() {
   const dashboardHref = user
     ? user.status === "PENDING_APPROVAL"
       ? "/pending-approval"
-      : getDashboardPathByRole(user.role)
+      : getPrimaryDashboardPath(user.roles)
     : null;
 
   const handleLogout = () => {

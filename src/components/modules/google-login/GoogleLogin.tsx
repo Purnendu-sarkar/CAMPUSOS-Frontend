@@ -4,7 +4,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 import { useGoogleLogin } from "@/hooks";
-import { getApiErrorMessage, getDashboardPathByRole } from "@/utils";
+import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
@@ -77,12 +77,10 @@ export default function GoogleLoginComponent() {
             type: "success",
           });
           const user = res.data?.user;
-          if (user?.needPasswordChange) {
-            router.push("/change-password");
-          } else if (user?.status === "PENDING_APPROVAL") {
+          if (user?.status === "PENDING_APPROVAL") {
             router.push("/pending-approval");
-          } else if (user?.role) {
-            router.push(getDashboardPathByRole(user.role));
+          } else if (user?.roles) {
+            router.push(getPrimaryDashboardPath(user.roles));
           } else {
             router.push("/");
           }

@@ -12,7 +12,7 @@ import AlumniReviewSheet from "./alumni-review-sheet";
 const statusTabs: ["ALL" | UserStatus, string][] = [
   ["PENDING_APPROVAL", "Pending"],
   ["ACTIVE", "Approved"],
-  ["BLOCKED", "Rejected"],
+  ["REJECTED", "Rejected"],
   ["ALL", "All"],
 ];
 

@@ -15,19 +15,12 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useLogin } from "@/hooks";
-import { getApiErrorMessage, getDashboardPathByRole } from "@/utils";
+import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
 import { loginSchema } from "@/validation";
 
 type LoginValues = z.infer<typeof loginSchema>;
 
-const demoAccounts = [
-  { role: "STUDENT", label: "Student", email: "student@campusos.edu" },
-  { role: "TEACHER", label: "Teacher", email: "teacher@campusos.edu" },
-  { role: "ALUMNI", label: "Alumni", email: "alumni@campusos.edu" },
-  { role: "CLUB_ADMIN", label: "Club Admin", email: "clubadmin@campusos.edu" },
-  { role: "MODERATOR", label: "Moderator", email: "moderator@campusos.edu" },
-  { role: "UNIVERSITY_ADMIN", label: "University Admin", email: "admin@campusos.edu" },
-] as const;
+const demoAccounts: { role: string; label: string; email: string }[] = [];
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);
@@ -37,7 +30,6 @@ export default function LoginForm() {
 
   const {
     register,
-    setValue,
     handleSubmit,
     formState: { errors },
   } = useForm<LoginValues>({
@@ -49,7 +41,7 @@ export default function LoginForm() {
   });
 
   const onSubmit = (values: LoginValues) => {
-    login(values, {
+    login({ ...values, rememberMe }, {
       onSuccess: (res) => {
         const user = res.data?.user;
         toast.add({
@@ -58,12 +50,10 @@ export default function LoginForm() {
           type: "success",
         });
 
-        if (user?.needPasswordChange) {
-          router.push("/change-password");
-        } else if (user?.status === "PENDING_APPROVAL") {
+        if (user?.status === "PENDING_APPROVAL") {
           router.push("/pending-approval");
-        } else if (user?.role) {
-          router.push(getDashboardPathByRole(user.role));
+        } else if (user?.roles) {
+          router.push(getPrimaryDashboardPath(user.roles));
         } else {
           router.push("/");
         }
@@ -182,14 +172,14 @@ export default function LoginForm() {
         </FieldGroup>
       </form>
 
-      <div className="space-y-3 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+      {false && <div className="space-y-3 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
         <div className="flex items-center justify-between gap-3">
           <div>
             <p className="text-xs font-semibold tracking-wide text-slate-800 uppercase">
-              Quick login
+              Local demo login is disabled
             </p>
             <p className="mt-0.5 text-[11px] text-slate-500">
-              Demo workspace accounts · password: CampusOS@123
+              Demo credentials are not available in this build.
             </p>
           </div>
           <ShieldCheck className="size-4 text-blue-600" />
@@ -201,16 +191,13 @@ export default function LoginForm() {
               type="button"
               variant="outline"
               className="h-auto justify-start rounded-xl border-blue-100 bg-white px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50"
-              onClick={() => {
-                setValue("email", account.email, { shouldValidate: true });
-                setValue("password", "CampusOS@123", { shouldValidate: true });
-              }}
+              onClick={() => undefined}
             >
               <span className="truncate">{account.label}</span>
             </Button>
           ))}
         </div>
-      </div>
+      </div>}
 
       {/* OR Divider */}
       <div className="relative flex items-center py-0.5">

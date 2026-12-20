@@ -65,6 +65,14 @@ export function logout() {
   });
 }
 
+export function logoutAll() {
+  return apiClient<ApiResponse<null>>("/auth/logout-all", { method: "POST" });
+}
+
+export function acceptInvite(payload: { token: string; name: string; password: string }) {
+  return apiClient<ApiResponse<LoginResponseData>>("/auth/accept-invite", { method: "POST", body: payload });
+}
+
 export function getMe() {
   return apiClient<ApiResponse<User>>("/auth/me");
 }

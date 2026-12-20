@@ -18,7 +18,7 @@ export default function RoleGuard({ children, roles }: RoleGuardProps) {
   const { data, isPending, isError } = useGetMe();
 
   const user = data?.data;
-  const isAuthorized = !!user && roles.includes(user.role);
+  const isAuthorized = !!user && user.roles.some((role) => roles.includes(role));
 
   useEffect(() => {
     if (isPending) return;
@@ -33,13 +33,6 @@ export default function RoleGuard({ children, roles }: RoleGuardProps) {
       return;
     }
 
-    if (
-      user.status === "ACTIVE" &&
-      user.needPasswordChange &&
-      pathname !== "/change-password"
-    ) {
-      router.replace("/change-password");
-    }
   }, [isPending, isError, user, pathname, router]);
 
   if (isPending) {
@@ -50,7 +43,7 @@ export default function RoleGuard({ children, roles }: RoleGuardProps) {
     isError ||
     !user ||
     user.status === "PENDING_APPROVAL" ||
-    user.needPasswordChange
+    user.status !== "ACTIVE"
   ) {
     return <AuthLoading label="Redirecting..." />;
   }

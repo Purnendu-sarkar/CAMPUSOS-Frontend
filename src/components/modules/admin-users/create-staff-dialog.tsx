@@ -146,9 +146,8 @@ export default function CreateStaffDialog() {
                 {...register("role")}
               >
                 <option value="TEACHER">Teacher</option>
-                <option value="CLUB_ADMIN">Club Admin</option>
                 <option value="MODERATOR">Moderator</option>
-                <option value="UNIVERSITY_ADMIN">University Admin</option>
+                <option value="ADMIN">Admin</option>
               </select>
               {errors.role && <FieldError errors={[errors.role]} />}
             </Field>

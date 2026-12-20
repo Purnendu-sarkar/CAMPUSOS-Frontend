@@ -28,7 +28,7 @@ export default function DashboardOverview({
         </div>
         {user && (
           <div className="flex items-center gap-2">
-            <Badge variant="outline">{formatRoleLabel(user.role)}</Badge>
+            <Badge variant="outline">{formatRoleLabel(user.roles[0] ?? "STUDENT")}</Badge>
             <Badge variant={user.status === "ACTIVE" ? "success" : "warning"}>
               {user.status}
             </Badge>

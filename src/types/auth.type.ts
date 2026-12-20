@@ -3,6 +3,7 @@ import type { User, UserRole, UserStatus } from "./user.type";
 export interface LoginPayload {
   email: string;
   password: string;
+  rememberMe?: boolean;
 }
 
 export interface StudentRegisterPayload {
@@ -34,7 +35,7 @@ export interface VerifyOtpPayload {
 
 export interface ResendOtpPayload {
   email: string;
-  type?: "REGISTRATION" | "FORGOT_PASSWORD";
+  purpose?: "EMAIL_VERIFICATION" | "PASSWORD_RESET";
 }
 
 export interface ForgotPasswordPayload {
@@ -48,14 +49,14 @@ export interface ResetPasswordPayload {
 }
 
 export interface ChangePasswordPayload {
-  oldPassword: string;
+  currentPassword: string;
   newPassword: string;
 }
 
 export interface AdminCreateUserPayload {
   name: string;
   email: string;
-  role: "TEACHER" | "CLUB_ADMIN" | "MODERATOR" | "UNIVERSITY_ADMIN";
+  role: "TEACHER" | "MODERATOR" | "ADMIN";
   teacherProfile?: {
     employeeId?: string;
     department: string;
@@ -78,7 +79,7 @@ export interface AdminUsersParams {
 
 export interface ReviewAlumniPayload {
   userId: string;
-  status: "ACTIVE" | "BLOCKED";
+  status: "ACTIVE" | "REJECTED";
   reason?: string;
 }
 
@@ -86,20 +87,15 @@ export interface AuthUserSummary {
   id: string;
   name: string;
   email: string;
-  role: UserRole;
+  roles: UserRole[];
   status: UserStatus;
-  needPasswordChange: boolean;
   imageUrl?: string | null;
 }
 
 export interface LoginResponseData {
-  accessToken: string;
-  refreshToken: string;
   user: AuthUserSummary;
 }
 
 export interface VerifyEmailResponseData {
-  accessToken: string;
-  refreshToken: string;
   user: User;
 }

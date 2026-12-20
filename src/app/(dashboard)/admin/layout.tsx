@@ -4,8 +4,8 @@ import DashboardShell from "@/components/dashboard/dashboard-shell";
 
 export default function AdminLayout({ children }: { children: ReactNode }) {
   return (
-    <RoleGuard roles={["UNIVERSITY_ADMIN"]}>
-      <DashboardShell role="UNIVERSITY_ADMIN">{children}</DashboardShell>
+    <RoleGuard roles={["ADMIN"]}>
+      <DashboardShell role="ADMIN">{children}</DashboardShell>
     </RoleGuard>
   );
 }
