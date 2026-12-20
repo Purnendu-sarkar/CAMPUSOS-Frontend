@@ -16,7 +16,7 @@ import {
   CardTitle,
 } from "@/components/ui/card";
 import { useGetMe, useLogout } from "@/hooks";
-import { getDashboardPathByRole } from "@/utils";
+import { getPrimaryDashboardPath } from "@/utils";
 
 export default function PendingApprovalPage() {
   const router = useRouter();
@@ -27,7 +27,7 @@ export default function PendingApprovalPage() {
 
   useEffect(() => {
     if (user && user.status === "ACTIVE") {
-      router.replace(getDashboardPathByRole(user.role));
+      router.replace(getPrimaryDashboardPath(user.roles));
     }
   }, [user, router]);
 

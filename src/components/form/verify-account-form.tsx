@@ -25,7 +25,7 @@ import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useResendOtp, useVerifyEmail } from "@/hooks";
-import { getApiErrorMessage, getDashboardPathByRole } from "@/utils";
+import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
 import { verifyOtpSchema } from "@/validation";
 
 const RESEND_COOLDOWN = 60;
@@ -88,7 +88,7 @@ export default function VerifyAccountForm() {
           description: "Welcome to CampusOS!",
           type: "success",
         });
-        router.push(user?.role ? getDashboardPathByRole(user.role) : "/student");
+        router.push(user?.roles ? getPrimaryDashboardPath(user.roles) : "/student");
       },
       onError: (err) => {
         toast.add({
@@ -102,7 +102,7 @@ export default function VerifyAccountForm() {
 
   const handleResend = () => {
     resendOtp(
-      { email, type: "REGISTRATION" },
+      { email, purpose: "EMAIL_VERIFICATION" },
       {
         onSuccess: () => {
           toast.add({

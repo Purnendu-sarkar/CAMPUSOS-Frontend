@@ -22,7 +22,6 @@ import { useLogout } from "@/hooks";
 import {
   adminRoutes,
   alumniRoutes,
-  clubAdminRoutes,
   moderatorRoutes,
   studentRoutes,
   teacherRoutes,
@@ -35,9 +34,8 @@ const sidebarRoutes: Record<UserRole, SidebarItems> = {
   STUDENT: studentRoutes,
   TEACHER: teacherRoutes,
   ALUMNI: alumniRoutes,
-  CLUB_ADMIN: clubAdminRoutes,
   MODERATOR: moderatorRoutes,
-  UNIVERSITY_ADMIN: adminRoutes,
+  ADMIN: adminRoutes,
 };
 
 export function DashboardSidebar({ role }: { role: UserRole }) {

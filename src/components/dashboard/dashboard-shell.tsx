@@ -17,7 +17,7 @@ export default function DashboardShell({
   children: ReactNode;
   role: UserRole;
 }) {
-  const titles: Record<UserRole, [string, string]> = { STUDENT: ["Dashboard", "Student workspace / Overview"], TEACHER: ["Dashboard", "Teacher workspace / Overview"], ALUMNI: ["Dashboard", "Alumni workspace / Overview"], CLUB_ADMIN: ["Dashboard", "Club workspace / Overview"], MODERATOR: ["Dashboard", "Moderation workspace / Overview"], UNIVERSITY_ADMIN: ["Dashboard", "Admin workspace / Overview"] };
+  const titles: Record<UserRole, [string, string]> = { STUDENT: ["Dashboard", "Student workspace / Overview"], TEACHER: ["Dashboard", "Teacher workspace / Overview"], ALUMNI: ["Dashboard", "Alumni workspace / Overview"], MODERATOR: ["Dashboard", "Moderation workspace / Overview"], ADMIN: ["Dashboard", "Admin workspace / Overview"] };
   const [title, breadcrumb] = titles[role];
   const messageHref = role === "STUDENT" ? "/student/messages" : role === "ALUMNI" ? "/alumni/messages" : "/teacher/messages";
   const person = role === "ALUMNI" ? ["Alex Morgan", "AM", "Alumni · 2018"] : role === "TEACHER" ? ["Istiaque A.", "IA", "Computer Science"] : ["Purnendu S.", "PS", "Computer Science · Year 3"];

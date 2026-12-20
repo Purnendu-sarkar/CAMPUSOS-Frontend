@@ -2,17 +2,18 @@ export type UserRole =
   | "STUDENT"
   | "TEACHER"
   | "ALUMNI"
-  | "CLUB_ADMIN"
   | "MODERATOR"
-  | "UNIVERSITY_ADMIN";
+  | "ADMIN";
+
+export type ClubRole = "PRESIDENT" | "ADMIN" | "MEMBER";
 
 export type UserStatus =
   | "ACTIVE"
   | "PENDING_APPROVAL"
   | "SUSPENDED"
-  | "BLOCKED";
-
-export type AuthProvider = "CREDENTIALS" | "GOOGLE";
+  | "PENDING_VERIFICATION"
+  | "DEACTIVATED"
+  | "REJECTED";
 
 export interface StudentProfile {
   id: string;
@@ -69,18 +70,15 @@ export interface User {
   id: string;
   name: string;
   email: string;
-  role: UserRole;
+  roles: UserRole[];
+  permissions: string[];
+  clubRoles: { clubId: string; clubName: string; clubSlug: string; role: ClubRole }[];
   status: UserStatus;
-  authProvider: AuthProvider;
-  googleId?: string | null;
-  isVerified: boolean;
-  needPasswordChange: boolean;
+  emailVerified: boolean;
   imageUrl?: string | null;
-  imagePublicId?: string | null;
-  isDeleted: boolean;
   createdAt: string;
   updatedAt: string;
-  studentProfile?: StudentProfile | null;
+  profiles?: { student?: StudentProfile | null; teacher?: TeacherProfile | null; alumni?: AlumniProfile | null };
   teacherProfile?: TeacherProfile | null;
   alumniProfile?: AlumniProfile | null;
 }

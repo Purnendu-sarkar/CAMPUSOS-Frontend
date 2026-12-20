@@ -2,18 +2,13 @@ import { z } from "zod";
 
 const strongPasswordSchema = z
   .string()
-  .min(8, "Password must be at least 8 characters long.")
-  .regex(/[a-z]/, "Password must contain at least 1 lowercase letter.")
-  .regex(/[A-Z]/, "Password must contain at least 1 uppercase letter.")
-  .regex(/[0-9]/, "Password must contain at least 1 number.")
-  .regex(
-    /[^A-Za-z0-9]/,
-    "Password must contain at least 1 special character.",
-  );
+  .min(10, "Password must be at least 10 characters long.")
+  .refine((value) => new TextEncoder().encode(value).length <= 72, "Password must be at most 72 bytes long.");
 
 export const loginSchema = z.object({
   email: z.email("Please enter a valid email address."),
   password: z.string().min(1, "Password is required."),
+  rememberMe: z.boolean().optional(),
 });
 
 export const studentRegisterSchema = z
@@ -105,7 +100,7 @@ export const adminCreateUserSchema = z
       .min(2, "Full name must be at least 2 characters.")
       .max(100),
     email: z.email("Please enter a valid email address."),
-    role: z.enum(["TEACHER", "CLUB_ADMIN", "MODERATOR", "UNIVERSITY_ADMIN"]),
+    role: z.enum(["TEACHER", "MODERATOR", "ADMIN"]),
     employeeId: z.string().trim().optional(),
     department: z.string().trim().optional(),
     designation: z.string().trim().optional(),

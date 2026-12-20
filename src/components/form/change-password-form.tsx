@@ -19,7 +19,7 @@ import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useChangePassword, useGetMe, useLogout } from "@/hooks";
-import { getApiErrorMessage, getDashboardPathByRole } from "@/utils";
+import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
 import { changePasswordSchema } from "@/validation";
 
 type ChangePasswordValues = z.infer<typeof changePasswordSchema>;
@@ -49,7 +49,7 @@ export default function ChangePasswordForm() {
   const onSubmit = (values: ChangePasswordValues) => {
     changePassword(
       {
-        oldPassword: values.oldPassword,
+        currentPassword: values.oldPassword,
         newPassword: values.newPassword,
       },
       {
@@ -60,7 +60,7 @@ export default function ChangePasswordForm() {
             type: "success",
           });
           router.push(
-            user?.role ? getDashboardPathByRole(user.role) : "/student",
+            user?.roles ? getPrimaryDashboardPath(user.roles) : "/student",
           );
         },
         onError: (err) => {
@@ -77,7 +77,7 @@ export default function ChangePasswordForm() {
   return (
     <Card className="w-full max-w-md">
       <CardHeader>
-        {user?.needPasswordChange && (
+        {false && (
           <div className="mb-2 flex items-center gap-2 rounded-lg border border-amber-500/30 bg-amber-500/10 px-3 py-2 text-xs text-amber-700 dark:text-amber-400">
             <ShieldAlert className="size-4 shrink-0" />
             <span>

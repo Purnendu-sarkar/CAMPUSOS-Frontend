@@ -30,7 +30,7 @@ export const demoUsers = [
   { id: "U-1001", name: "Nafis Ahmed", email: "nafis@campus.edu.bd", role: "STUDENT", department: "CSE", status: "ACTIVE" as DemoStatus },
   { id: "U-1002", name: "Dr. Farhana Rahman", email: "farhana@campus.edu.bd", role: "TEACHER", department: "CSE", status: "ACTIVE" as DemoStatus },
   { id: "U-1003", name: "Sadia Karim", email: "sadia.karim@alumni.com", role: "ALUMNI", department: "CSE", status: "PENDING_APPROVAL" as DemoStatus },
-  { id: "U-1004", name: "Mahin Chowdhury", email: "mahin@campus.edu.bd", role: "CLUB_ADMIN", department: "Student Affairs", status: "ACTIVE" as DemoStatus },
+  { id: "U-1004", name: "Mahin Chowdhury", email: "mahin@campus.edu.bd", role: "ADMIN", department: "Student Affairs", status: "ACTIVE" as DemoStatus },
 ];
 export const demoAnnouncements = [
   { id: "a-1", title: "Final project presentation slots", audience: "CSE 312", author: "Dr. Farhana Rahman", date: "Dec 04, 2026", status: "ACTIVE" as DemoStatus },

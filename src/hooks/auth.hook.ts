@@ -12,6 +12,8 @@ import {
   getMe,
   googleLogin,
   login,
+  logoutAll,
+  acceptInvite,
   logout,
   registerAlumni,
   registerStudent,
@@ -82,6 +84,16 @@ export function useLogout() {
       queryClient.removeQueries({ queryKey: ["user"] });
     },
   });
+}
+
+export function useLogoutAll() {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: logoutAll, onSuccess: () => queryClient.removeQueries({ queryKey: ["user"] }) });
+}
+
+export function useAcceptInvite() {
+  const queryClient = useQueryClient();
+  return useMutation({ mutationFn: acceptInvite, onSuccess: () => queryClient.invalidateQueries({ queryKey: ["user"] }) });
 }
 
 export function useGetMe() {

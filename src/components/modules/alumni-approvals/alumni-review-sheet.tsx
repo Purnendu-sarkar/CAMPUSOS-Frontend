@@ -44,12 +44,12 @@ export default function AlumniReviewSheet({
     onClose();
   };
 
-  const handleReviewAction = (status: "ACTIVE" | "BLOCKED") => {
+  const handleReviewAction = (status: "ACTIVE" | "REJECTED") => {
     reviewAlumni(
       {
         userId: selectedId,
         status,
-        reason: status === "BLOCKED" ? rejectionReason.trim() : undefined,
+        reason: status === "REJECTED" ? rejectionReason.trim() : undefined,
       },
       {
         onSuccess: (res) => {
@@ -145,7 +145,7 @@ export default function AlumniReviewSheet({
             <div className="flex items-center gap-2">
               <ShieldCheck className="size-4 text-muted-foreground" />
               <span>
-                {selectedAlumni.isVerified
+                {selectedAlumni.emailVerified
                   ? "Email verified"
                   : "Email not verified"}
               </span>
@@ -191,7 +191,7 @@ export default function AlumniReviewSheet({
                     variant="destructive"
                     className="flex-1"
                     disabled={!rejectionReason.trim() || isPending}
-                    onClick={() => handleReviewAction("BLOCKED")}
+                    onClick={() => handleReviewAction("REJECTED")}
                   >
                     {isPending && <Spinner />}
                     Confirm Reject

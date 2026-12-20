@@ -25,9 +25,11 @@ const statusVariant: Record<
   "success" | "warning" | "destructive" | "secondary"
 > = {
   ACTIVE: "success",
+  PENDING_VERIFICATION: "warning",
   PENDING_APPROVAL: "warning",
   SUSPENDED: "secondary",
-  BLOCKED: "destructive",
+  DEACTIVATED: "destructive",
+  REJECTED: "destructive",
 };
 
 export default function AdminUsersTable({
@@ -76,7 +78,7 @@ export default function AdminUsersTable({
                     {user.email}
                   </TableCell>
                   <TableCell>
-                    <Badge variant="outline">{formatRoleLabel(user.role)}</Badge>
+                    <Badge variant="outline">{user.roles?.map(formatRoleLabel).join(", ")}</Badge>
                   </TableCell>
                   <TableCell>
                     <Badge variant={statusVariant[user.status]}>
@@ -84,7 +86,7 @@ export default function AdminUsersTable({
                     </Badge>
                   </TableCell>
                   <TableCell className="text-sm text-muted-foreground">
-                    {user.isVerified ? "Yes" : "No"}
+                    {user.emailVerified ? "Yes" : "No"}
                   </TableCell>
                   <TableCell className="text-right text-sm text-muted-foreground">
                     {new Date(user.createdAt).toLocaleDateString()}

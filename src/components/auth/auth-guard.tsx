@@ -14,10 +14,6 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
 
   const needsPendingRedirect =
     user?.status === "PENDING_APPROVAL" && pathname !== "/pending-approval";
-  const needsPasswordRedirect =
-    user?.status === "ACTIVE" &&
-    user?.needPasswordChange &&
-    pathname !== "/change-password";
 
   useEffect(() => {
     if (isPending) return;
@@ -32,15 +28,11 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
       return;
     }
 
-    if (needsPasswordRedirect) {
-      router.replace("/change-password");
-    }
   }, [
     isPending,
     isError,
     user,
     needsPendingRedirect,
-    needsPasswordRedirect,
     router,
   ]);
 
@@ -48,7 +40,7 @@ export default function AuthGuard({ children }: { children: ReactNode }) {
     return <AuthLoading />;
   }
 
-  if (isError || !user || needsPendingRedirect || needsPasswordRedirect) {
+  if (isError || !user || needsPendingRedirect) {
     return <AuthLoading label="Redirecting..." />;
   }
 
