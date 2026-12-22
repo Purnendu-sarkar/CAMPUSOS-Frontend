@@ -120,10 +120,6 @@ export interface AuthUserSummary {
   imageUrl?: string | null;
 }
 
-export interface LoginResponseData {
-  user: AuthUserSummary;
-}
+export type LoginResponseData = AuthUserSummary;
 
-export interface VerifyEmailResponseData {
-  user: User;
-}
+export type VerifyEmailResponseData = User;

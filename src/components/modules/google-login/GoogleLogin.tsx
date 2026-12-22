@@ -4,7 +4,7 @@ import { GoogleLogin } from "@react-oauth/google";
 import { useRouter } from "next/navigation";
 import { toast } from "@/components/ui/toast";
 import { useGoogleLogin } from "@/hooks";
-import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
+import { getApiErrorMessage, getPostAuthPath } from "@/utils";
 
 const GOOGLE_CLIENT_ID = process.env.NEXT_PUBLIC_GOOGLE_CLIENT_ID;
 
@@ -76,14 +76,8 @@ export default function GoogleLoginComponent() {
             description: "Welcome to CampusOS",
             type: "success",
           });
-          const user = res.data?.user;
-          if (user?.status === "PENDING_APPROVAL") {
-            router.push("/pending-approval");
-          } else if (user?.roles) {
-            router.push(getPrimaryDashboardPath(user.roles));
-          } else {
-            router.push("/");
-          }
+          const user = res.data;
+          router.push(getPostAuthPath(user));
         },
         onError: (err) => {
           toast.add({

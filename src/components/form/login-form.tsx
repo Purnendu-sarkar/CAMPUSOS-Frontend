@@ -10,12 +10,17 @@ import type { z } from "zod";
 import GoogleLoginComponent from "@/components/modules/google-login/GoogleLogin";
 import { Button } from "@/components/ui/button";
 import { Checkbox } from "@/components/ui/checkbox";
-import { Field, FieldError, FieldGroup, FieldLabel } from "@/components/ui/field";
+import {
+  Field,
+  FieldError,
+  FieldGroup,
+  FieldLabel,
+} from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useLogin } from "@/hooks";
-import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
+import { getApiErrorMessage, getPostAuthPath } from "@/utils";
 import { loginSchema } from "@/validation";
 
 type LoginValues = z.infer<typeof loginSchema>;
@@ -41,31 +46,28 @@ export default function LoginForm() {
   });
 
   const onSubmit = (values: LoginValues) => {
-    login({ ...values, rememberMe }, {
-      onSuccess: (res) => {
-        const user = res.data?.user;
-        toast.add({
-          title: "Welcome back",
-          description: res.message || "Logged in successfully.",
-          type: "success",
-        });
+    login(
+      { ...values, rememberMe },
+      {
+        onSuccess: (res) => {
+          const user = res.data;
+          toast.add({
+            title: "Welcome back",
+            description: res.message || "Logged in successfully.",
+            type: "success",
+          });
 
-        if (user?.status === "PENDING_APPROVAL") {
-          router.push("/pending-approval");
-        } else if (user?.roles) {
-          router.push(getPrimaryDashboardPath(user.roles));
-        } else {
-          router.push("/");
-        }
+          router.push(getPostAuthPath(user));
+        },
+        onError: (err) => {
+          toast.add({
+            title: "Login failed",
+            description: getApiErrorMessage(err),
+            type: "error",
+          });
+        },
       },
-      onError: (err) => {
-        toast.add({
-          title: "Login failed",
-          description: getApiErrorMessage(err),
-          type: "error",
-        });
-      },
-    });
+    );
   };
 
   return (
@@ -87,7 +89,10 @@ export default function LoginForm() {
       <form onSubmit={handleSubmit(onSubmit)} noValidate>
         <FieldGroup className="gap-4">
           <Field data-invalid={!!errors.email}>
-            <FieldLabel htmlFor="email" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="email"
+              className="text-xs font-semibold text-slate-700"
+            >
               University Email
             </FieldLabel>
             <div className="relative">
@@ -106,7 +111,10 @@ export default function LoginForm() {
           </Field>
 
           <Field data-invalid={!!errors.password}>
-            <FieldLabel htmlFor="password" className="text-xs font-semibold text-slate-700">
+            <FieldLabel
+              htmlFor="password"
+              className="text-xs font-semibold text-slate-700"
+            >
               Password
             </FieldLabel>
             <div className="relative">
@@ -137,8 +145,12 @@ export default function LoginForm() {
           </Field>
 
           <div className="flex items-center justify-between pt-0.5">
-            <label className="flex cursor-pointer items-center gap-2 text-xs text-slate-600 select-none">
+            <label
+              htmlFor="remember-me"
+              className="flex cursor-pointer items-center gap-2 text-xs text-slate-600 select-none"
+            >
               <Checkbox
+                id="remember-me"
                 checked={rememberMe}
                 onCheckedChange={(checked) => setRememberMe(!!checked)}
                 className="border-slate-300 data-checked:border-blue-600 data-checked:bg-blue-600"
@@ -172,32 +184,34 @@ export default function LoginForm() {
         </FieldGroup>
       </form>
 
-      {false && <div className="space-y-3 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
-        <div className="flex items-center justify-between gap-3">
-          <div>
-            <p className="text-xs font-semibold tracking-wide text-slate-800 uppercase">
-              Local demo login is disabled
-            </p>
-            <p className="mt-0.5 text-[11px] text-slate-500">
-              Demo credentials are not available in this build.
-            </p>
+      {false && (
+        <div className="space-y-3 rounded-2xl border border-blue-100 bg-blue-50/50 p-4">
+          <div className="flex items-center justify-between gap-3">
+            <div>
+              <p className="text-xs font-semibold tracking-wide text-slate-800 uppercase">
+                Local demo login is disabled
+              </p>
+              <p className="mt-0.5 text-[11px] text-slate-500">
+                Demo credentials are not available in this build.
+              </p>
+            </div>
+            <ShieldCheck className="size-4 text-blue-600" />
           </div>
-          <ShieldCheck className="size-4 text-blue-600" />
+          <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+            {demoAccounts.map((account) => (
+              <Button
+                key={account.role}
+                type="button"
+                variant="outline"
+                className="h-auto justify-start rounded-xl border-blue-100 bg-white px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50"
+                onClick={() => undefined}
+              >
+                <span className="truncate">{account.label}</span>
+              </Button>
+            ))}
+          </div>
         </div>
-        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
-          {demoAccounts.map((account) => (
-            <Button
-              key={account.role}
-              type="button"
-              variant="outline"
-              className="h-auto justify-start rounded-xl border-blue-100 bg-white px-3 py-2 text-left text-xs font-medium text-slate-700 hover:border-blue-300 hover:bg-blue-50"
-              onClick={() => undefined}
-            >
-              <span className="truncate">{account.label}</span>
-            </Button>
-          ))}
-        </div>
-      </div>}
+      )}
 
       {/* OR Divider */}
       <div className="relative flex items-center py-0.5">

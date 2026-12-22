@@ -21,11 +21,15 @@ import {
   FieldError,
   FieldLabel,
 } from "@/components/ui/field";
-import { InputOTP, InputOTPGroup, InputOTPSlot } from "@/components/ui/input-otp";
+import {
+  InputOTP,
+  InputOTPGroup,
+  InputOTPSlot,
+} from "@/components/ui/input-otp";
 import { Spinner } from "@/components/ui/spinner";
 import { toast } from "@/components/ui/toast";
 import { useResendOtp, useVerifyEmail } from "@/hooks";
-import { getApiErrorMessage, getPrimaryDashboardPath } from "@/utils";
+import { getApiErrorMessage, getPostAuthPath } from "@/utils";
 import { verifyOtpSchema } from "@/validation";
 
 const RESEND_COOLDOWN = 60;
@@ -71,7 +75,7 @@ export default function VerifyAccountForm() {
   const onSubmit = (values: VerifyValues) => {
     verifyEmail(values, {
       onSuccess: (res) => {
-        const user = res.data?.user;
+        const user = res.data;
         if (user?.status === "PENDING_APPROVAL") {
           toast.add({
             title: "Email Verified",
@@ -88,7 +92,7 @@ export default function VerifyAccountForm() {
           description: "Welcome to CampusOS!",
           type: "success",
         });
-        router.push(user?.roles ? getPrimaryDashboardPath(user.roles) : "/student");
+        router.push(getPostAuthPath(user));
       },
       onError: (err) => {
         toast.add({

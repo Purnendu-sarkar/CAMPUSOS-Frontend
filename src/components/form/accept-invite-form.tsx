@@ -1,7 +1,8 @@
 "use client";
 
 import { zodResolver } from "@hookform/resolvers/zod";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useRouter } from "next/navigation";
+import { useEffect, useState } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { Button } from "@/components/ui/button";
@@ -17,26 +18,37 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 export default function AcceptInviteForm() {
-  const params = useSearchParams();
-  const token = params.get("token") ?? "";
-  const email = params.get("email") ?? "";
   const router = useRouter();
+  const [invite, setInvite] = useState({ token: "", email: "" });
   const { mutate, isPending } = useAcceptInvite();
-  const { register, handleSubmit } = useForm<Values>({
+  const { register, handleSubmit, reset } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { token, email, name: "", password: "" },
+    defaultValues: { token: "", email: "", name: "", password: "" },
   });
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.hash.slice(1));
+    const nextInvite = {
+      token: params.get("token") ?? "",
+      email: params.get("email") ?? "",
+    };
+    window.history.replaceState(null, "", window.location.pathname);
+    setInvite(nextInvite);
+    reset({ ...nextInvite, name: "", password: "" });
+  }, [reset]);
   return (
     <form
       className="space-y-4"
       onSubmit={handleSubmit((values) =>
-        mutate(values, { onSuccess: () => router.push("/student") }),
+        mutate(
+          { ...values, ...invite },
+          { onSuccess: () => router.push("/student") },
+        ),
       )}
     >
       <Input
         type="email"
         placeholder="Invitation email"
-        readOnly={Boolean(email)}
+        readOnly={Boolean(invite.email)}
         {...register("email")}
       />
       <Input placeholder="Full name" {...register("name")} />
