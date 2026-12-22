@@ -1,4 +1,4 @@
-import type { UserRole } from "@/types";
+import type { AuthUserSummary, UserRole, UserStatus } from "@/types";
 
 const DASHBOARD_PATH_BY_ROLE: Record<UserRole, string> = {
   STUDENT: "/student",
@@ -8,10 +8,26 @@ const DASHBOARD_PATH_BY_ROLE: Record<UserRole, string> = {
   ADMIN: "/admin",
 };
 
-const priority: UserRole[] = ["ADMIN", "MODERATOR", "TEACHER", "ALUMNI", "STUDENT"];
+const priority: UserRole[] = [
+  "ADMIN",
+  "MODERATOR",
+  "TEACHER",
+  "ALUMNI",
+  "STUDENT",
+];
 
 export function getPrimaryDashboardPath(roles: UserRole[]): string {
-  return getDashboardPathByRole(priority.find((role) => roles.includes(role)) || "STUDENT");
+  return getDashboardPathByRole(
+    priority.find((role) => roles.includes(role)) || "STUDENT",
+  );
+}
+
+export function getPostAuthPath(
+  user: Pick<AuthUserSummary, "roles" | "status"> | null | undefined,
+): string {
+  if (user?.status === ("PENDING_APPROVAL" as UserStatus))
+    return "/pending-approval";
+  return user?.roles ? getPrimaryDashboardPath(user.roles) : "/";
 }
 
 export function getDashboardPathByRole(role: UserRole): string {
